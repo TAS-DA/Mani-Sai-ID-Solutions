@@ -1,0 +1,254 @@
+[
+ {
+  "id": 1,
+  "category": "ID cards",
+  "name": "ID Card Crystal Holder",
+  "price": 4.1
+ },
+ {
+  "id": 2,
+  "category": "ID cards",
+  "name": "Apple Single Side Card",
+  "price": 2.5
+ },
+ {
+  "id": 3,
+  "category": "ID cards",
+  "name": "College ID Card",
+  "price": 15
+ },
+ {
+  "id": 4,
+  "category": "ID cards",
+  "name": "Event ID Card",
+  "price": 10
+ },
+ {
+  "id": 5,
+  "category": "ID cards",
+  "name": "ID Card Service",
+  "price": 25
+ },
+ {
+  "id": 6,
+  "category": "Lanyards",
+  "name": "ID Card Lanyard",
+  "price": 7
+ },
+ {
+  "id": 7,
+  "category": "Lanyards",
+  "name": "Office Polyester Lanyard",
+  "price": 8
+ },
+ {
+  "id": 8,
+  "category": "Lanyards",
+  "name": "ID Card Accessories",
+  "price": 1
+ },
+ {
+  "id": 9,
+  "category": "Lanyards",
+  "name": "Printed ID Card Lanyard",
+  "price": 10
+ },
+ {
+  "id": 10,
+  "category": "Lanyards",
+  "name": "Office Neck Lanyard",
+  "price": 8
+ },
+ {
+  "id": 11,
+  "category": "Holders",
+  "name": "Crystal ID Card Holder",
+  "price": 5.25
+ },
+ {
+  "id": 12,
+  "category": "Holders",
+  "name": "Locking Holder Horizontal",
+  "price": 3
+ },
+ {
+  "id": 13,
+  "category": "Holders",
+  "name": "Executive Holder Horizontal",
+  "price": 5.5
+ },
+ {
+  "id": 14,
+  "category": "Holders",
+  "name": "Horizontal Double Side Pasting Holder",
+  "price": 3
+ },
+ {
+  "id": 15,
+  "category": "Holders",
+  "name": "Locking Holder ID Card Holder",
+  "price": 3
+ },
+ {
+  "id": 16,
+  "category": "Holders",
+  "name": "Pasting Regular Vertical Holder",
+  "price": 3
+ },
+ {
+  "id": 17,
+  "category": "Holders",
+  "name": "Chemical ID Card Holder",
+  "price": 6
+ },
+ {
+  "id": 18,
+  "category": "Holders",
+  "name": "RFID Card Holders",
+  "price": 6
+ },
+ {
+  "id": 19,
+  "category": "Holders",
+  "name": "PVC Card Holder",
+  "price": 5.5
+ },
+ {
+  "id": 20,
+  "category": "Printing",
+  "name": "Badge Printing Services",
+  "price": 7
+ },
+ {
+  "id": 21,
+  "category": "Printing",
+  "name": "Student Digital Print Belts",
+  "price": 22
+ },
+ {
+  "id": 22,
+  "category": "Printing",
+  "name": "ID Card Printing Service",
+  "price": 10
+ },
+ {
+  "id": 23,
+  "category": "Machinery",
+  "name": "Lanyard Printing Machine",
+  "price": 100000
+ },
+ {
+  "id": 24,
+  "category": "Machinery",
+  "name": "ID Card Fusing Machine",
+  "price": 38000
+ },
+ {
+  "id": 25,
+  "category": "Machinery",
+  "name": "Fusing Machine",
+  "price": 45000
+ },
+ {
+  "id": 26,
+  "category": "Accessories",
+  "name": "Yoyo ID Card Holder",
+  "price": 8
+ },
+ {
+  "id": 27,
+  "category": "Raw materials",
+  "name": "Inkjet PVC Sheet",
+  "price": 12
+ },
+ {
+  "id": 28,
+  "category": "Raw materials",
+  "name": "ID Card Fusing Sheet",
+  "price": 12
+ },
+ {
+  "id": 29,
+  "category": "Raw materials",
+  "name": "58mm Button Badge Raw Material",
+  "price": 3.5
+ },
+ {
+  "id": 30,
+  "category": "Badges",
+  "name": "Plastic Badge Pin",
+  "price": 10
+ },
+ {
+  "id": 31,
+  "category": "Badges",
+  "name": "Button Badge Fridge Magnet",
+  "price": 14
+ },
+ {
+  "id": 32,
+  "category": "Badges",
+  "name": "Magnetic Name Badge",
+  "price": 15
+ },
+ {
+  "id": 33,
+  "category": "Badges",
+  "name": "Plastic Badge",
+  "price": 8
+ },
+ {
+  "id": 34,
+  "category": "Badges",
+  "name": "Custom Printed Badge",
+  "price": 7
+ },
+ {
+  "id": 35,
+  "category": "Hooks",
+  "name": "ID Card Lanyard Hook",
+  "price": 1
+ },
+ {
+  "id": 36,
+  "category": "Hooks",
+  "name": "ID Card Lanyard Hooks",
+  "price": 1
+ },
+ {
+  "id": 37,
+  "category": "Hooks",
+  "name": "Steel Lever Hooks",
+  "price": 2.7
+ },
+ {
+  "id": 38,
+  "category": "Hooks",
+  "name": "Lanyard Wire Hooks",
+  "price": 1.5
+ },
+ {
+  "id": 39,
+  "category": "Machinery",
+  "name": "Square Badge Machine",
+  "price": null
+ },
+ {
+  "id": 40,
+  "category": "Machinery",
+  "name": "Manual PVC Punching Machine (86 x 54 mm)",
+  "price": null
+ },
+ {
+  "id": 41,
+  "category": "Raw materials",
+  "name": "Magnet Badge Raw Materials",
+  "price": null
+ },
+ {
+  "id": 42,
+  "category": "Holders",
+  "name": "Dual-Side PVC Card Insert Holder",
+  "price": null
+ }
+]

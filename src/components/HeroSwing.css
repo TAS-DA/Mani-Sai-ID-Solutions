@@ -1,0 +1,75 @@
+.hs-wrap{
+  --cream:#FFF9EC; --butter:#FFE49A; --red:#B5122B; --wine:#7a1230; --deep:#5c0c22;
+  --nav-h:106px;
+  --drop:140px;            /* how far the lanyard starts ABOVE the stage (hidden by clipping) */
+  height:260vh; position:relative;
+}
+.hs-pin{
+  position:sticky; top:var(--nav-h); height:calc(100vh - var(--nav-h));
+  overflow:hidden; background:var(--red);
+}
+/* text sits IN FRONT of the card */
+.hs-h1{
+  position:absolute; z-index:3; left:0; right:0; bottom:13%; margin:0; text-align:center;
+  font-size:clamp(70px,17vw,300px); line-height:.82; font-weight:900;
+  letter-spacing:-.05em; text-transform:uppercase; color:var(--cream);
+}
+.hs-sub{
+  position:absolute; z-index:3; left:0; right:0; bottom:5%; margin:0; text-align:center;
+  color:var(--cream); font-size:clamp(13px,1.2vw,17px);
+}
+
+/* lanyard + card, BEHIND the text. Starts above the stage so it always touches the navbar */
+.hs-pv{
+  position:absolute; z-index:2; top:calc(var(--drop) * -1); left:50%; width:230px; margin-left:-115px;
+  display:flex; flex-direction:column; align-items:center;
+  transform-origin:50% 0; pointer-events:none; will-change:transform;
+}
+.hs-strap{
+  width:38px; height:calc(clamp(150px,30vh,300px) + var(--drop));
+  background:var(--butter); color:var(--wine);
+  display:flex; align-items:flex-end; justify-content:center; padding-bottom:14px;
+  overflow:hidden; writing-mode:vertical-rl; font-size:10px; font-weight:800; letter-spacing:.35em; white-space:nowrap;
+}
+.hs-clip{
+  width:16px; height:34px; margin-top:-2px; position:relative; z-index:2;
+  border-radius:5px 5px 8px 8px; background:linear-gradient(90deg,#9aa3a8,#f1f4f5,#8a9398);
+}
+.hs-persp{perspective:1000px; margin-top:-10px}
+.hs-card{width:220px; height:330px; position:relative; transform-style:preserve-3d; will-change:transform}
+.hs-face{
+  position:absolute; inset:0; border-radius:18px; overflow:hidden;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  box-shadow:0 30px 50px rgba(0,0,0,.45);
+}
+/* dark card so the cream headline stays readable where they overlap */
+.hs-front{background:linear-gradient(150deg,#8f1736,var(--deep)); color:var(--butter); padding:20px}
+.hs-front:before,.hs-back:before{
+  content:""; position:absolute; left:50%; top:10px; width:46px; height:9px; margin-left:-23px;
+  border-radius:6px; background:rgba(0,0,0,.35);
+}
+.hs-front small{display:block; margin-top:14px; font-size:11px; letter-spacing:.2em; font-weight:800}
+.hs-front b{display:block; margin-top:12px; font-size:32px; line-height:.92; letter-spacing:-.03em; font-weight:900; color:var(--cream)}
+.hs-ph{
+  position:absolute; right:18px; bottom:70px; width:112px; height:140px; border-radius:10px; overflow:hidden;
+  background:linear-gradient(#fff0c2,var(--butter));
+}
+.hs-ph img{width:100%; height:100%; object-fit:cover; position:relative; z-index:1}
+.hs-ph:before{content:""; position:absolute; left:50%; top:22px; width:44px; height:50px; margin-left:-22px; border-radius:50%; background:var(--wine)}
+.hs-ph:after{content:""; position:absolute; left:12px; right:12px; top:78px; height:80px; border-radius:50% 50% 0 0; background:var(--wine)}
+.hs-bar{
+  position:absolute; left:20px; bottom:22px; width:120px; height:30px;
+  background:repeating-linear-gradient(90deg,var(--butter) 0 2px,transparent 2px 5px,var(--butter) 5px 8px,transparent 8px 10px);
+}
+.hs-back{
+  transform:rotateY(180deg); background:linear-gradient(150deg,var(--deep),#8f1736);
+  display:flex; align-items:center; justify-content:center; color:var(--butter);
+  font-weight:900; letter-spacing:.25em; font-size:15px;
+}
+@media (max-width:900px){ .hs-wrap{--nav-h:80px} }
+@media (max-width:620px){
+  .hs-pv{width:180px; margin-left:-90px}
+  .hs-card{width:180px; height:270px}
+  .hs-ph{width:90px; height:110px; bottom:62px}
+  .hs-front b{font-size:26px}
+}
