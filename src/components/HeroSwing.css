@@ -1,75 +1,463 @@
-.hs-wrap{
-  --cream:#FFF9EC; --butter:#FFE49A; --red:#B5122B; --wine:#7a1230; --deep:#5c0c22;
-  --nav-h:106px;
-  --drop:140px;            /* how far the lanyard starts ABOVE the stage (hidden by clipping) */
-  height:260vh; position:relative;
-}
-.hs-pin{
-  position:sticky; top:var(--nav-h); height:calc(100vh - var(--nav-h));
-  overflow:hidden; background:var(--red);
-}
-/* text sits IN FRONT of the card */
-.hs-h1{
-  position:absolute; z-index:3; left:0; right:0; bottom:13%; margin:0; text-align:center;
-  font-size:clamp(70px,17vw,300px); line-height:.82; font-weight:900;
-  letter-spacing:-.05em; text-transform:uppercase; color:var(--cream);
-}
-.hs-sub{
-  position:absolute; z-index:3; left:0; right:0; bottom:5%; margin:0; text-align:center;
-  color:var(--cream); font-size:clamp(13px,1.2vw,17px);
+.hs-wrap {
+  --cream: #FFF9EC;
+  --butter: #FFE49A;
+  --red: #B5122B;
+  --wine: #7a1230;
+  --deep: #3a0716;
+  --hs-font: Unbounded, "Arial Black", sans-serif;
+  --nav-h: 106px;
+  --cw: 200px;
+  height: 260vh;
+  position: relative;
+  font-family: var(--hs-font);
 }
 
-/* lanyard + card, BEHIND the text. Starts above the stage so it always touches the navbar */
-.hs-pv{
-  position:absolute; z-index:2; top:calc(var(--drop) * -1); left:50%; width:230px; margin-left:-115px;
-  display:flex; flex-direction:column; align-items:center;
-  transform-origin:50% 0; pointer-events:none; will-change:transform;
+.hs-pin {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 42% 58% at 50% 38%, rgba(255, 140, 150, .40), transparent 70%),
+    radial-gradient(circle at 6% 88%, rgba(255, 228, 154, .22), transparent 34%),
+    radial-gradient(circle at 96% 12%, rgba(255, 228, 154, .16), transparent 30%),
+    linear-gradient(115deg, transparent 0 34%, rgba(255, 228, 154, .10) 46%, transparent 58% 100%),
+    radial-gradient(ellipse 125% 95% at 50% 40%, transparent 52%, rgba(55, 0, 14, .55) 100%),
+    var(--red);
 }
-.hs-strap{
-  width:38px; height:calc(clamp(150px,30vh,300px) + var(--drop));
-  background:var(--butter); color:var(--wine);
-  display:flex; align-items:flex-end; justify-content:center; padding-bottom:14px;
-  overflow:hidden; writing-mode:vertical-rl; font-size:10px; font-weight:800; letter-spacing:.35em; white-space:nowrap;
+
+.hs-pin:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: .08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
-.hs-clip{
-  width:16px; height:34px; margin-top:-2px; position:relative; z-index:2;
-  border-radius:5px 5px 8px 8px; background:linear-gradient(90deg,#9aa3a8,#f1f4f5,#8a9398);
+
+.hs-pin:after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: min(84vh, 74vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid rgba(255, 228, 154, .30);
+  box-shadow: 0 0 0 clamp(40px, 8vh, 90px) rgba(255, 228, 154, .05), 0 0 0 clamp(80px, 16vh, 180px) rgba(255, 228, 154, .035);
 }
-.hs-persp{perspective:1000px; margin-top:-10px}
-.hs-card{width:220px; height:330px; position:relative; transform-style:preserve-3d; will-change:transform}
-.hs-face{
-  position:absolute; inset:0; border-radius:18px; overflow:hidden;
-  backface-visibility:hidden; -webkit-backface-visibility:hidden;
-  box-shadow:0 30px 50px rgba(0,0,0,.45);
+
+
+/* text */
+.hs-h1 {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 15%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(34px, 5.6vw, 92px);
+  line-height: .95;
+  font-weight: 900;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  color: var(--cream);
+  white-space: nowrap;
 }
-/* dark card so the cream headline stays readable where they overlap */
-.hs-front{background:linear-gradient(150deg,#8f1736,var(--deep)); color:var(--butter); padding:20px}
-.hs-front:before,.hs-back:before{
-  content:""; position:absolute; left:50%; top:10px; width:46px; height:9px; margin-left:-23px;
-  border-radius:6px; background:rgba(0,0,0,.35);
+
+.hs-cols {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  display: flex;
+  justify-content: center;
+  gap: 10vw;
+  padding: 0 5vw;
+  text-align: center;
+  color: var(--cream);
+  font-size: clamp(11px, 1.05vw, 15px);
+  line-height: 1.45;
 }
-.hs-front small{display:block; margin-top:14px; font-size:11px; letter-spacing:.2em; font-weight:800}
-.hs-front b{display:block; margin-top:12px; font-size:32px; line-height:.92; letter-spacing:-.03em; font-weight:900; color:var(--cream)}
-.hs-ph{
-  position:absolute; right:18px; bottom:70px; width:112px; height:140px; border-radius:10px; overflow:hidden;
-  background:linear-gradient(#fff0c2,var(--butter));
+
+.hs-cols p {
+  margin: 0;
+  max-width: 260px
 }
-.hs-ph img{width:100%; height:100%; object-fit:cover; position:relative; z-index:1}
-.hs-ph:before{content:""; position:absolute; left:50%; top:22px; width:44px; height:50px; margin-left:-22px; border-radius:50%; background:var(--wine)}
-.hs-ph:after{content:""; position:absolute; left:12px; right:12px; top:78px; height:80px; border-radius:50% 50% 0 0; background:var(--wine)}
-.hs-bar{
-  position:absolute; left:20px; bottom:22px; width:120px; height:30px;
-  background:repeating-linear-gradient(90deg,var(--butter) 0 2px,transparent 2px 5px,var(--butter) 5px 8px,transparent 8px 10px);
+
+/* glass cards */
+.hs-glass {
+  position: absolute;
+  z-index: 1;
+  padding: 20px 28px;
+  border-radius: 22px;
+  color: var(--cream);
+  background: linear-gradient(145deg, rgba(255, 249, 236, .20), rgba(255, 249, 236, .06));
+  border: 1px solid rgba(255, 228, 154, .38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 50px rgba(55, 0, 14, .35);
+  pointer-events: none;
+  will-change: transform;
 }
-.hs-back{
-  transform:rotateY(180deg); background:linear-gradient(150deg,var(--deep),#8f1736);
-  display:flex; align-items:center; justify-content:center; color:var(--butter);
-  font-weight:900; letter-spacing:.25em; font-size:15px;
+
+.hs-glass b {
+  display: block;
+  font-size: clamp(34px, 3.6vw, 58px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.03em;
+  color: var(--butter)
 }
-@media (max-width:900px){ .hs-wrap{--nav-h:80px} }
-@media (max-width:620px){
-  .hs-pv{width:180px; margin-left:-90px}
-  .hs-card{width:180px; height:270px}
-  .hs-ph{width:90px; height:110px; bottom:62px}
-  .hs-front b{font-size:26px}
+
+.hs-glass span {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(11px, .95vw, 14px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: .92
+}
+
+.hs-ga {
+  left: 7%;
+  top: 30%
+}
+
+.hs-gb {
+  right: 7%;
+  top: 22%
+}
+
+/* lanyard */
+.hs-rope {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 4;
+  pointer-events: none
+}
+
+/* card wrapper: positioned + rotated by the physics; perspective + shadow live here */
+.hs-cw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: var(--cw);
+  --u: calc(var(--cw) / 22);
+  /* 1 unit = 1/22 of the card width */
+  font-size: var(--u);
+  transform-origin: 50% 0;
+  perspective: 1100px;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(1.4em 2.6em 2.2em rgba(40, 0, 10, .42));
+}
+
+.hs-cd {
+  position: relative;
+  width: 100%;
+  aspect-ratio: .63;
+  transform-style: preserve-3d;
+  will-change: transform
+}
+
+.hs-f {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5em;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden
+}
+
+/* FRONT: real PVC card look */
+.hs-fr {
+  transform: translateZ(.2em);
+  background: linear-gradient(160deg, #fffefb, #f4ecd8);
+  box-shadow: inset 0 0 0 .1em rgba(255, 255, 255, .9), inset 0 0 2em rgba(181, 18, 43, .06);
+}
+
+.hs-fr:after {
+  /* glossy clear-coat that slides as the card turns */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, .55) 45%, transparent 60%);
+  background-size: 300% 100%;
+  background-position: var(--sh, 0%) 0;
+}
+
+.hs-fr i,
+.hs-bk i {
+  display: block
+}
+
+.hs-band,
+.hs-band2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 2.4em 2.4em
+}
+
+.hs-band {
+  height: 11em;
+  background: linear-gradient(135deg, #d01a36, #9c0f25)
+}
+
+.hs-band2 {
+  height: 11.7em;
+  background: var(--butter)
+}
+
+.hs-slot {
+  position: absolute;
+  left: 50%;
+  top: .9em;
+  width: 4.2em;
+  height: .85em;
+  margin-left: -2.1em;
+  border-radius: .45em;
+  background: rgba(40, 0, 10, .55);
+  box-shadow: inset 0 .12em .2em rgba(0, 0, 0, .5)
+}
+
+.hs-logo {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 3.2);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: .1em 1em;
+  border-radius: 99px;
+  background: var(--butter);
+  color: var(--red);
+  box-shadow: 0 0 0 .14em rgba(255, 255, 255, .7);
+  font: italic 900 1.6em Georgia, "Times New Roman", serif;
+}
+
+.hs-photo {
+  position: absolute;
+  left: 50%;
+  top: 8.4em;
+  width: 10em;
+  height: 11.6em;
+  margin-left: -5em;
+  border: .42em solid #fff;
+  border-radius: 1em;
+  overflow: hidden;
+  background: #f1c25a;
+  box-shadow: 0 .5em 1em rgba(60, 0, 15, .35);
+}
+
+.hs-photo img,
+.hs-photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.hs-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 21.2);
+  text-align: center;
+  font-size: 2em;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  color: var(--wine);
+  text-transform: uppercase
+}
+
+.hs-role {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 23.9);
+  text-align: center;
+  font-size: .85em;
+  font-weight: 800;
+  letter-spacing: .24em;
+  color: var(--red)
+}
+
+.hs-info {
+  position: absolute;
+  left: calc(var(--u) * 2);
+  right: calc(var(--u) * 2);
+  top: calc(var(--u) * 26.2);
+  display: flex;
+  justify-content: space-between;
+  font-size: .9em;
+  font-weight: 800;
+  color: var(--wine)
+}
+
+.hs-info span {
+  display: block
+}
+
+.hs-info em {
+  display: block;
+  font-style: normal;
+  font-size: .7em;
+  letter-spacing: .2em;
+  color: #a3797f;
+  margin-bottom: .15em
+}
+
+.hs-bc {
+  position: absolute;
+  left: 2em;
+  bottom: 1.7em;
+  width: 11em;
+  height: 2.6em
+}
+
+.hs-holo {
+  position: absolute;
+  right: 2em;
+  bottom: 1.5em;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  opacity: .92;
+  background: conic-gradient(from var(--ang, 0deg), #ff7aa8, #ffe49a, #7ae0ff, #b58aff, #ff7aa8);
+  box-shadow: inset 0 0 .6em rgba(255, 255, 255, .8), 0 .1em .3em rgba(0, 0, 0, .25);
+}
+
+/* BACK */
+.hs-bk {
+  transform: rotateY(180deg) translateZ(.2em);
+  background: linear-gradient(160deg, #c9162f, #8f0d22)
+}
+
+.hs-stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.5em;
+  height: 4.2em;
+  background: #2a0610
+}
+
+.hs-bk .hs-logo {
+  top: calc(var(--u) * 13);
+  font-size: 1.9em
+}
+
+.hs-bk p {
+  position: absolute;
+  left: calc(var(--u) * 2);
+  right: calc(var(--u) * 2);
+  top: calc(var(--u) * 19.5);
+  margin: 0;
+  text-align: center;
+  font-size: .85em;
+  line-height: 1.5;
+  color: var(--butter)
+}
+
+.hs-sig {
+  position: absolute;
+  left: 2em;
+  right: 2em;
+  top: 25.5em;
+  height: 3em;
+  border-radius: .3em;
+  background: repeating-linear-gradient(0deg, #fff6df 0 .15em, #fffaf0 .15em .9em)
+}
+
+/* thickness: white PVC edge, visible when the card turns edge-on */
+.hs-e {
+  position: absolute;
+  background: linear-gradient(#ffffff, #e4dac3)
+}
+
+.hs-el,
+.hs-er {
+  top: 1.5em;
+  height: calc(100% - 3em);
+  left: 50%;
+  width: .4em;
+  margin-left: -.2em
+}
+
+.hs-el {
+  transform: rotateY(-90deg) translateZ(11em)
+}
+
+.hs-er {
+  transform: rotateY(90deg) translateZ(11em)
+}
+
+.hs-et,
+.hs-eb {
+  left: 1.5em;
+  width: calc(100% - 3em);
+  top: 50%;
+  height: .4em;
+  margin-top: -.2em
+}
+
+.hs-et {
+  transform: rotateX(90deg) translateZ(17.46em)
+}
+
+.hs-eb {
+  transform: rotateX(-90deg) translateZ(17.46em)
+}
+
+/* metal ring the card hangs on (does not spin with the card) */
+.hs-ring {
+  position: absolute;
+  left: 50%;
+  top: -1.7em;
+  width: 2em;
+  height: 3.2em;
+  margin-left: -1em;
+  z-index: 3;
+  border: .34em solid #cdd4d8;
+  border-radius: 1em;
+  box-shadow: 0 .2em .4em rgba(0, 0, 0, .35), inset 0 0 .2em rgba(0, 0, 0, .35);
+}
+
+@media (max-width:900px) {
+  .hs-wrap {
+    --nav-h: 80px
+  }
+
+  .hs-glass {
+    display: none
+  }
+}
+
+@media (max-width:620px) {
+  .hs-h1 {
+    font-size: clamp(26px, 8vw, 40px);
+    bottom: 21%
+  }
+
+  .hs-cols {
+    gap: 5vw;
+    bottom: 74px
+  }
 }

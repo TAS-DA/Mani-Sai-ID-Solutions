@@ -65,5 +65,5 @@ export const siteConfig = {
   whatsappUrl:
     'https://wa.me/919246591666?text=Hello%20MS%20ID%20Cards%2C%20I%20would%20like%20to%20enquire%20about%20a%20bulk%20order.',
   brands: ['Jayams', 'Sona'],
-  routes: ['/'],
+  routes: ['/', '/reviews'],
 };

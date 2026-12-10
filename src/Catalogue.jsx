@@ -1,14 +1,13 @@
 import { useState, useMemo } from 'react';
 import products from './data/products.json';
-import { catImg, catAlt, imgDims } from './assets';
+import { productImg, productAlt } from './assets';
 
 export const price = (p) => (p.price == null ? 'Request quote' : '₹' + p.price);
 export const productCats = [...new Set(products.map((p) => p.category))];
 const cats = ['All', ...productCats];
 
-export default function Catalogue({ onAdd, cat, setCat }) {
+export default function Catalogue({ onAdd, cat, setCat, addedId, addedKey }) {
   const [s, setS] = useState('');
-  const [added, setAdded] = useState(null);
   const list = useMemo(
     () =>
       products.filter(
@@ -37,35 +36,36 @@ export default function Catalogue({ onAdd, cat, setCat }) {
             placeholder="Search products…"
             aria-label="Search products"
           />
-          {cats.map((c) => (
-            <button
-              key={c}
-              type="button"
-              className="chip"
-              aria-pressed={c === cat}
-              onClick={() => setCat(c)}
-            >
-              {c}
-            </button>
-          ))}
+          <div className="chips" role="group" aria-label="Filter by category">
+            {cats.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="chip"
+                aria-pressed={c === cat}
+                onClick={() => setCat(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
         </div>
         <p className="note">
-          INR per piece. Historical asking prices — not confirmed current quotations. Images are illustrative.
+          INR per piece. Historical asking prices — not confirmed current quotations.
         </p>
         <div className="g" aria-live="polite">
           {list.length ? (
             list.map((p) => {
-              const src = catImg[p.category];
-              const d = imgDims[src];
+              const src = productImg(p);
               return (
                 <article className="card" key={p.id}>
                   <img
                     loading="lazy"
                     decoding="async"
                     src={src}
-                    width={d.w}
-                    height={d.h}
-                    alt={catAlt[p.category] || p.category}
+                    width={623}
+                    height={623}
+                    alt={productAlt(p)}
                   />
                   <div className="i">
                     <small>{p.category}</small>
@@ -75,14 +75,21 @@ export default function Catalogue({ onAdd, cat, setCat }) {
                       {p.price != null && <i> / piece</i>}
                     </div>
                     <button
+                      key={addedId === p.id ? `${p.id}-${addedKey}` : p.id}
                       type="button"
-                      className="btn o sm"
-                      onClick={() => {
-                        onAdd(p.id);
-                        setAdded(p.id);
-                      }}
+                      className={`btn o sm${addedId === p.id ? ' btn-added' : ''}`}
+                      onClick={() => onAdd(p.id)}
                     >
-                      {added === p.id ? 'Added ✓' : 'Add to quote'}
+                      {addedId === p.id ? (
+                        <>
+                          <svg className="chk-ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path pathLength="1" d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                          Added to quote cart
+                        </>
+                      ) : (
+                        'Add to quote'
+                      )}
                     </button>
                   </div>
                 </article>

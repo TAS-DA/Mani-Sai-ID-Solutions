@@ -1,0 +1,3 @@
+.hc-layer{position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden}
+.hc-layer canvas{pointer-events:none !important; touch-action:pan-y !important}
+@media (max-width:900px){ .hc-layer{display:none} }

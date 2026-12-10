@@ -62,28 +62,6 @@ async function optimizeSrcAssets() {
     fs.unlinkSync(heroJpg);
     console.log(`hero.webp: ${buf.length} bytes (720x720)`);
   }
-
-  // 3. Compress lanyard.webp (< 60 KB) and optimize other product WebPs without upscaling
-  const webpTargets = [
-    { file: 'lanyard.webp', quality: 76 },
-    { file: 'dual.webp', quality: 80 },
-    { file: 'holder.webp', quality: 80 },
-    { file: 'fusing.webp', quality: 80 },
-    { file: 'magnet.webp', quality: 80 },
-  ];
-  for (const { file, quality } of webpTargets) {
-    const fp = path.join(SRC_ASSETS, file);
-    if (!fs.existsSync(fp)) continue;
-    const orig = fs.readFileSync(fp);
-    const meta = await sharp(orig).metadata();
-    const next = await sharp(orig).webp({ quality, effort: 6 }).toBuffer();
-    if (next.length < orig.length) {
-      fs.writeFileSync(fp, next);
-      console.log(`${file}: ${orig.length} -> ${next.length} bytes (${meta.width}x${meta.height})`);
-    } else {
-      console.log(`${file}: kept ${orig.length} bytes (${meta.width}x${meta.height})`);
-    }
-  }
 }
 
 async function generateIconsAndManifest() {

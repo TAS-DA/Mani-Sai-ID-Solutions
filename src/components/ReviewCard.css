@@ -1,0 +1,18 @@
+.rc{ --red:#B5122B; --wine:#7a1230; --ink:#2a0a10; --mut:#7a5a5f; --line:#efe3cf;
+  background:#fff; border:1px solid var(--line); border-radius:22px; padding:clamp(20px,2.2vw,32px);
+  display:flex; flex-direction:column; color:var(--ink) }
+.rc-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px }
+.rc-top time{ font-size:13px; color:var(--mut); white-space:nowrap }
+.rc-chip{ font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--red); background:rgba(181,18,43,.08); border-radius:999px; padding:5px 11px }
+.rs{ position:relative; display:inline-block; line-height:1; letter-spacing:2px; white-space:nowrap }
+.rs-bg{ color:#e6d9c4 }
+.rs-fg{ position:absolute; left:0; top:0; overflow:hidden; color:#F2B008 }
+.rc-quote{ margin:0 0 24px; font-size:clamp(15px,1.25vw,19px); line-height:1.55; color:#4a3236 }
+.rc-reply{ margin:0 0 18px; padding:11px 14px; border-left:3px solid var(--red); background:rgba(181,18,43,.05); border-radius:0 12px 12px 0 }
+.rc-reply span{ display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--red) }
+.rc-reply p{ margin:5px 0 0; font-size:14px; line-height:1.45; color:#4a3236 }
+.rc footer.rc-who{ margin-top:auto; display:flex; align-items:center; gap:12px; background:transparent; color:inherit; border:0; padding:0 }
+.rc-av{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#fff; background:var(--red); flex:none }
+.tone-wine .rc-av{ background:var(--wine) } .tone-gold .rc-av{ background:#E39B00 }
+.rc-who strong{ display:block; font-size:16px; color:var(--ink) }
+.rc-who em{ display:block; margin-top:2px; font-style:normal; font-size:13px; color:var(--mut) }

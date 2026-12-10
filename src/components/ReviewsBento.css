@@ -1,0 +1,63 @@
+.rb{ --cream:#FFF9EC; --butter:#FFE49A; --red:#B5122B; --wine:#7a1230; --ink:#2a0a10; --mut:#7a5a5f;
+  background:var(--cream); color:var(--ink); padding:clamp(60px,10vh,130px) 5vw; font-family:var(--font-body, inherit); scroll-margin-top:110px }
+.rb-head{ margin-bottom:clamp(28px,5vh,56px) }
+.rb-eyebrow{ display:flex; align-items:center; gap:14px; font-size:14px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--red); margin-bottom:16px }
+.rb-eyebrow:before{ content:""; width:50px; height:2px; background:currentColor }
+.rb h2{ margin:0; font-family:Unbounded,"Arial Black",sans-serif; font-size:clamp(38px,6vw,92px); line-height:.98; letter-spacing:-.04em; font-weight:700; color:var(--wine) }
+
+.rb-grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(12px,1.4vw,22px) }
+.rb-card{
+  grid-column:span var(--span); min-height:clamp(220px,18vw,280px); position:relative; overflow:hidden;
+  opacity:0; transform:translateY(24px); transition:opacity .5s ease, transform .5s ease, box-shadow .3s;
+}
+.rb-grid.in .rb-card{ opacity:1; transform:none }
+.rb-grid.in .rb-card:hover{ transform:translateY(-5px); box-shadow:0 22px 40px rgba(122,18,48,.16) }
+
+.rb-stat{ border-radius:22px; padding:clamp(20px,2.2vw,32px); display:flex; flex-direction:column; color:var(--cream) }
+.tone-red.rb-stat{ background:linear-gradient(150deg,#c8142f,var(--red)) }
+.tone-wine.rb-stat{ background:linear-gradient(150deg,#8d1636,var(--wine)) }
+.tone-butter.rb-stat{ background:linear-gradient(150deg,#ffeab0,var(--butter)); color:var(--wine) }
+.rb-label{ margin:0; max-width:34ch; font-size:clamp(13px,1.05vw,16px); line-height:1.45; opacity:.92 }
+.rb-big{ margin-top:auto; text-align:right }
+.rb-big b{ display:block; font-size:clamp(56px,6.4vw,104px); line-height:.9; font-weight:900; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.tone-red .rb-big b, .tone-wine .rb-big b{ color:var(--butter) }
+.tone-butter .rb-big b{ color:var(--red) }
+.rb-big span{ display:block; margin-top:10px; font-size:13px; letter-spacing:.04em; opacity:.9 }
+.rb-stat:after{ content:""; position:absolute; right:-18%; top:-30%; width:70%; aspect-ratio:1; border-radius:50%; background:rgba(255,255,255,.07); pointer-events:none }
+
+.rb-more{ margin-top:clamp(28px,5vh,52px); display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center }
+.rb-more p{ margin:0; color:var(--mut); font-size:14px }
+.rb-btn{
+  display:inline-flex; align-items:center; gap:12px; background:var(--red); color:var(--cream); text-decoration:none;
+  font-weight:700; font-size:17px; padding:16px 30px; border-radius:999px; box-shadow:0 8px 0 #7a0c1d; transition:transform .15s, box-shadow .15s, background .2s;
+}
+.rb-btn span{ transition:transform .2s }
+.rb-btn:hover{ background:#c8142f; transform:translateY(3px); box-shadow:0 5px 0 #7a0c1d }
+.rb-btn:hover span{ transform:translateX(4px) }
+.rb-btn:focus-visible{ outline:3px solid var(--butter); outline-offset:3px }
+
+@media (max-width:1000px){ .rb-card{ grid-column:span 6 } .rb-card:nth-child(odd):last-child{ grid-column:span 12 } }
+@media (max-width:640px){
+  .rb{ padding:44px 18px 48px }
+  .rb-head{ margin-bottom:22px }
+  .rb-eyebrow{ font-size:12px; margin-bottom:12px }
+  .rb h2{ font-size:clamp(30px,9.5vw,40px) }
+  .rb-grid{ gap:10px; grid-auto-flow:dense }
+  .rb-card{ grid-column:span 12; min-height:0 }
+  .rb-stat{ grid-column:span 6; min-height:150px; padding:14px; border-radius:18px }
+  .rb-stat:last-child{ grid-column:span 12; min-height:120px }
+  .rb-label{ font-size:11.5px; line-height:1.35 }
+  .rb-big{ margin-top:14px }
+  .rb-big b{ font-size:42px }
+  .rb-big span{ font-size:11px; margin-top:6px }
+  .rb .rc{ padding:16px; border-radius:18px }
+  .rb .rc-top{ margin-bottom:10px }
+  .rb .rs{ font-size:15px !important }
+  .rb .rc-quote{ font-size:14.5px; line-height:1.5; margin-bottom:14px }
+  .rb .rc-av{ width:34px; height:34px; font-size:14px }
+  .rb .rc-who strong{ font-size:14.5px }
+  .rb .rc-who em{ font-size:12px }
+  .rb-more{ margin-top:22px }
+  .rb-btn{ font-size:15px; padding:13px 24px; box-shadow:0 5px 0 #7a0c1d }
+}
+@media (prefers-reduced-motion:reduce){ .rb-card{ transition:none; opacity:1; transform:none } }

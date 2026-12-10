@@ -55,7 +55,7 @@ export function createApp(options = {}) {
   app.disable('x-powered-by');
   app.use(compression());
 
-  const scriptSrc = ["'self'"];
+  const scriptSrc = ["'self'", "'wasm-unsafe-eval'"];
   const imgSrc = ["'self'", 'data:'];
   const connectSrc = ["'self'"];
   if (gaEnabled) {
@@ -298,6 +298,13 @@ export function createApp(options = {}) {
     app.get('/', (_req, res) => {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       res.sendFile(path.join(DIST, 'index.html'));
+    });
+
+    app.get('/reviews', (_req, res) => {
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      const revHtml = path.join(DIST, 'reviews', 'index.html');
+      if (fs.existsSync(revHtml)) return res.sendFile(revHtml);
+      return res.sendFile(path.join(DIST, 'index.html'));
     });
 
     app.use((_req, res) => {

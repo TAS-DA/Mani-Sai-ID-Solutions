@@ -1,12 +1,17 @@
+import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from './siteConfig';
 import { trackContact } from './analytics';
 import { productCats } from './Catalogue';
 import { upshiftLogo, imgDims } from './assets';
 
 export default function Footer({ onQuote, onPickCat }) {
+  const onHome = useLocation().pathname === '/';
   const primaryPhone = siteConfig.phones[0];
   const secondaryPhone = siteConfig.phones[1];
   const upshiftDim = imgDims[upshiftLogo];
+
+  const sectionLink = (hash, label) =>
+    onHome ? <a href={'#' + hash}>{label}</a> : <Link to={'/#' + hash}>{label}</Link>;
 
   return (
     <footer id="contact">
@@ -53,7 +58,7 @@ export default function Footer({ onQuote, onPickCat }) {
                 </a>
               </li>
               <li>
-                <a href="#popular">Popular Products</a>
+                {sectionLink('popular', 'Popular Products')}
               </li>
             </ul>
           </nav>
@@ -62,13 +67,13 @@ export default function Footer({ onQuote, onPickCat }) {
             <h3>Company</h3>
             <ul>
               <li>
-                <a href="#about">About Us</a>
+                {sectionLink('about', 'About Us')}
               </li>
               <li>
-                <a href="#industries">Who We Serve</a>
+                {sectionLink('industries', 'Who We Serve')}
               </li>
               <li>
-                <a href="#reviews">Customer Reviews</a>
+                {sectionLink('reviews', 'Customer Reviews')}
               </li>
             </ul>
           </nav>

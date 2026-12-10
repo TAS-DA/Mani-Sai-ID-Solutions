@@ -14,9 +14,20 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
-    else if (!open && d.open) d.close();
+    if (open && !d.open) {
+      setErr('');
+      d.showModal();
+    } else if (!open && d.open) {
+      d.close();
+      setOk(false);
+    }
   }, [open]);
+
+  const handleClose = () => {
+    setOk(false);
+    setErr('');
+    onClose();
+  };
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const items = basket.map((b) => ({ ...b, p: products.find((p) => p.id === b.id) })).filter((i) => i.p);
@@ -58,30 +69,32 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
       setBasket([]);
       trackLead(j.id, count);
     } catch (e) {
-      setErr((e.message || 'Could not reach the server') + ' — you can still send via WhatsApp or email.');
+      setErr((e.message || 'Could not reach the server') + ' — you can still send via WhatsApp.');
     }
     setBusy(false);
   });
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="quote-dialog-title">
-      <h2 id="quote-dialog-title" style={{ fontSize: 24 }}>
-        Bulk quote
-      </h2>
+    <dialog
+      ref={ref}
+      onClose={handleClose}
+      onClick={(e) => {
+        if (e.target === ref.current) handleClose();
+      }}
+      aria-labelledby="quote-dialog-title"
+    >
+      <div className="dlg-hd">
+        <h2 id="quote-dialog-title" style={{ fontSize: 24 }}>
+          Bulk quote
+        </h2>
+        <button type="button" className="dlg-x" aria-label="Close bulk quote dialog" onClick={handleClose}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
       {ok ? (
-        <>
-          <p>Thank you — your enquiry was received. We will contact you shortly.</p>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              setOk(false);
-              onClose();
-            }}
-          >
-            Close
-          </button>
-        </>
+        <p style={{ marginTop: 12 }}>Thank you — your enquiry was received. We will contact you shortly.</p>
       ) : (
         <>
           <div className="bk">
@@ -145,11 +158,11 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
             {err}
           </p>
           <p className="note">
-            No payment is taken. Submit saves your enquiry with us, or send it yourself via WhatsApp / email.
+            No payment is taken. Send query saves your enquiry with us, or send it directly via WhatsApp.
           </p>
           <div className="ac">
             <button type="button" className="btn" disabled={busy} onClick={submit}>
-              {busy ? 'Sending…' : 'Submit enquiry'}
+              {busy ? 'Sending…' : 'Send query'}
             </button>
             <button
               type="button"
@@ -164,19 +177,6 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
               })}
             >
               WhatsApp
-            </button>
-            <button
-              type="button"
-              className="btn o"
-              onClick={guard(() => {
-                trackContact('email', 'quote_dialog');
-                location.href = `mailto:${siteConfig.email}?subject=Bulk%20enquiry&body=${encodeURIComponent(text())}`;
-              })}
-            >
-              Email
-            </button>
-            <button type="button" className="btn o" onClick={onClose}>
-              Close
             </button>
           </div>
         </>
