@@ -743,30 +743,129 @@ dialog textarea {
     margin-top: 4px
 }
 
-.bk div {
+.bk {
     display: flex;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px
+}
+
+.bk-item {
+    display: flex;
+    gap: 12px;
     align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--ln)
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--ln);
+    border-radius: 10px
 }
 
-.bk span {
+.bk-info {
     flex: 1;
-    font-size: 15px
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px
 }
 
-.bk input {
-    width: 84px;
+.bk-info strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bg);
+    line-height: 1.3
+}
+
+.bk-info span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(115, 21, 42, .62)
+}
+
+.bk-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0
+}
+
+.bk-times {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(115, 21, 42, .62);
+    user-select: none
+}
+
+.bk-num {
+    width: 56px;
+    height: 32px;
+    margin: 0;
+    padding: 0 6px;
+    border: 1px solid var(--ln);
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bg);
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: border-color .15s ease
+}
+
+.bk-num-sm {
+    width: 42px
+}
+
+.bk-num:focus {
+    outline: none;
+    border-color: var(--c);
+    box-shadow: none
+}
+
+.bk-num::-webkit-outer-spin-button,
+.bk-num::-webkit-inner-spin-button {
+    -webkit-appearance: none;
     margin: 0
 }
 
-.bk button {
-    background: none;
-    border: 0;
+.bk-total {
+    min-width: 48px;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--c);
-    font-size: 18px;
-    cursor: pointer
+    white-space: nowrap;
+    text-align: right
+}
+
+.bk-rm {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(181, 18, 43, .28);
+    background: rgba(181, 18, 43, .08);
+    color: var(--c);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease
+}
+
+.bk-rm:hover {
+    background: var(--c);
+    border-color: var(--c);
+    color: var(--cr);
+    transform: scale(1.06)
+}
+
+.bk-rm:focus-visible {
+    outline: 2px solid var(--c);
+    outline-offset: 2px
 }
 
 .err {
@@ -1143,8 +1242,44 @@ dialog textarea {
         padding: 20px 20px 26px
     }
 
-    .bk div {
-        padding: 6px 0
+    .bk-item {
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 8px
+    }
+
+    .bk-info {
+        flex: 1 1 100%
+    }
+
+    .bk-info strong {
+        font-size: 14px
+    }
+
+    .bk-ctrl {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 5px
+    }
+
+    .bk-num {
+        width: 50px;
+        height: 30px;
+        font-size: 13px
+    }
+
+    .bk-num-sm {
+        width: 38px
+    }
+
+    .bk-total {
+        min-width: 44px;
+        font-size: 13px
+    }
+
+    .bk-rm {
+        width: 30px;
+        height: 30px
     }
 
     dialog label {

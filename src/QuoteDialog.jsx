@@ -99,31 +99,80 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
         <>
           <div className="bk">
             {items.length ? (
-              items.map((i) => (
-                <div key={i.id}>
-                  <span>{i.p.name}</span>
-                  <input
-                    type="number"
-                    min="1"
-                    value={i.qty}
-                    aria-label={'Quantity for ' + i.p.name}
-                    onChange={(e) =>
-                      setBasket(
-                        basket.map((b) =>
-                          b.id === i.id ? { ...b, qty: Math.max(1, +e.target.value || 1) } : b
-                        )
-                      )
-                    }
-                  />
-                  <button
-                    type="button"
-                    aria-label={'Remove ' + i.p.name}
-                    onClick={() => setBasket(basket.filter((b) => b.id !== i.id))}
-                  >
-                    ✕
-                  </button>
-                </div>
-              ))
+              items.map((i) => {
+                const unitVal = i.unitDraft !== undefined ? i.unitDraft : (i.unit ?? i.qty);
+                const multVal = i.multDraft !== undefined ? i.multDraft : (i.mult ?? 1);
+                const safeUnit = Math.max(1, parseInt(unitVal, 10) || 1);
+                const safeMult = Math.max(1, parseInt(multVal, 10) || 1);
+                const total = safeUnit * safeMult;
+
+                const patchItem = (patch) =>
+                  setBasket(
+                    basket.map((b) => {
+                      if (b.id !== i.id) return b;
+                      const next = { ...b, ...patch };
+                      const u = Math.max(1, parseInt(next.unit ?? next.qty, 10) || 1);
+                      const m = Math.max(1, parseInt(next.mult ?? 1, 10) || 1);
+                      return { ...next, unit: u, mult: m, qty: u * m };
+                    })
+                  );
+
+                return (
+                  <div className="bk-item" key={i.id}>
+                    <div className="bk-info">
+                      <strong>{i.p.name}</strong>
+                      {i.p.cat && <span>{i.p.cat}</span>}
+                    </div>
+                    <div className="bk-ctrl">
+                      <input
+                        type="number"
+                        min="1"
+                        className="bk-num"
+                        value={unitVal}
+                        aria-label={'Quantity per pack for ' + i.p.name}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          const parsed = parseInt(raw, 10);
+                          patchItem({
+                            unitDraft: raw,
+                            unit: parsed >= 1 ? parsed : (i.unit ?? i.qty),
+                          });
+                        }}
+                        onBlur={() => patchItem({ unitDraft: undefined, unit: safeUnit })}
+                      />
+                      <span className="bk-times" aria-hidden="true">×</span>
+                      <input
+                        type="number"
+                        min="1"
+                        className="bk-num bk-num-sm"
+                        value={multVal}
+                        aria-label={'Multiplier for ' + i.p.name}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          const parsed = parseInt(raw, 10);
+                          patchItem({
+                            multDraft: raw,
+                            mult: parsed >= 1 ? parsed : (i.mult ?? 1),
+                          });
+                        }}
+                        onBlur={() => patchItem({ multDraft: undefined, mult: safeMult })}
+                      />
+                      <span className="bk-total" aria-label="Total quantity">= {total}</span>
+                      <button
+                        type="button"
+                        className="bk-rm"
+                        title="Remove item"
+                        aria-label={'Remove ' + i.p.name}
+                        onClick={() => setBasket(basket.filter((b) => b.id !== i.id))}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                          <path d="M3 3l8 8M11 3L3 11" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
             ) : (
               <p>Your basket is empty. Add products from the catalogue, or describe your needs below.</p>
             )}
