@@ -30,6 +30,7 @@ export const siteConfig = {
   shortName: 'MS Cards',
   logoText: 'MSCARDS',
   legacyName: 'Mani Sai ID Solutions',
+  owner: 'Srinivasulu Namala',
   foundingYear: '2010',
   tagline: 'Identity. Made to scale.',
   title: 'MS ID Cards Hyderabad — Bulk ID Cards, Lanyards & Machines',

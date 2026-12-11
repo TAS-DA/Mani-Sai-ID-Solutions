@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import products from './data/products.json';
-import { logo, imgDims } from './assets';
+import { logo, upshiftLogo, imgDims } from './assets';
 import { siteConfig } from './siteConfig';
 import Catalogue from './Catalogue';
 import QuoteDialog from './QuoteDialog';
@@ -102,12 +102,28 @@ export default function App() {
   };
 
   const logoDim = imgDims[logo];
+  const upshiftDim = imgDims[upshiftLogo];
 
   return (
     <>
       <div className="top">
-        Est. {siteConfig.foundingYear} · {siteConfig.address.locality} · Bulk production &amp; custom orders for
-        schools, offices, events and resellers
+        <div className="w top-in">
+          <span>
+            Est. {siteConfig.foundingYear} · {siteConfig.address.locality} · Bulk production &amp; custom orders for
+            schools, offices, events and resellers
+          </span>
+          <span className="up top-up">
+            <span>Designed &amp; Developed by</span>
+            <img
+              src={upshiftLogo}
+              alt="UpShift"
+              width={upshiftDim.w}
+              height={upshiftDim.h}
+              loading="eager"
+              decoding="async"
+            />
+          </span>
+        </div>
       </div>
       <header>
         <div className="w">

@@ -60,7 +60,11 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
       const r = await fetch('/api/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, items: basket, website: hp }),
+        body: JSON.stringify({
+          ...f,
+          items: basket.map(({ id, qty }) => ({ id, qty: Math.max(100, qty || 100) })),
+          website: hp,
+        }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'Server error');
@@ -100,21 +104,18 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
           <div className="bk">
             {items.length ? (
               items.map((i) => {
-                const unitVal = i.unitDraft !== undefined ? i.unitDraft : (i.unit ?? i.qty);
-                const multVal = i.multDraft !== undefined ? i.multDraft : (i.mult ?? 1);
-                const safeUnit = Math.max(1, parseInt(unitVal, 10) || 1);
-                const safeMult = Math.max(1, parseInt(multVal, 10) || 1);
-                const total = safeUnit * safeMult;
+                const fmtInr = (n) =>
+                  Number.isInteger(n)
+                    ? n.toLocaleString('en-IN')
+                    : n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+                const qtyVal = i.qtyDraft !== undefined ? i.qtyDraft : Math.max(100, i.qty || 100);
+                const safeQty = Math.max(100, parseInt(qtyVal, 10) || 100);
+                const hasPrice = typeof i.p.price === 'number';
+                const lineTotal = hasPrice ? safeQty * i.p.price : null;
 
-                const patchItem = (patch) =>
+                const patchQty = (patch) =>
                   setBasket(
-                    basket.map((b) => {
-                      if (b.id !== i.id) return b;
-                      const next = { ...b, ...patch };
-                      const u = Math.max(1, parseInt(next.unit ?? next.qty, 10) || 1);
-                      const m = Math.max(1, parseInt(next.mult ?? 1, 10) || 1);
-                      return { ...next, unit: u, mult: m, qty: u * m };
-                    })
+                    basket.map((b) => (b.id === i.id ? { ...b, ...patch } : b))
                   );
 
                 return (
@@ -126,38 +127,29 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
                     <div className="bk-ctrl">
                       <input
                         type="number"
-                        min="1"
+                        min="100"
                         className="bk-num"
-                        value={unitVal}
-                        aria-label={'Quantity per pack for ' + i.p.name}
+                        value={qtyVal}
+                        aria-label={'Quantity for ' + i.p.name + ' (minimum 100)'}
                         onChange={(e) => {
                           const raw = e.target.value;
                           const parsed = parseInt(raw, 10);
-                          patchItem({
-                            unitDraft: raw,
-                            unit: parsed >= 1 ? parsed : (i.unit ?? i.qty),
+                          patchQty({
+                            qtyDraft: raw,
+                            qty: parsed >= 100 ? parsed : Math.max(100, i.qty || 100),
                           });
                         }}
-                        onBlur={() => patchItem({ unitDraft: undefined, unit: safeUnit })}
+                        onBlur={() => patchQty({ qtyDraft: undefined, qty: safeQty })}
                       />
                       <span className="bk-times" aria-hidden="true">×</span>
-                      <input
-                        type="number"
-                        min="1"
-                        className="bk-num bk-num-sm"
-                        value={multVal}
-                        aria-label={'Multiplier for ' + i.p.name}
-                        onChange={(e) => {
-                          const raw = e.target.value;
-                          const parsed = parseInt(raw, 10);
-                          patchItem({
-                            multDraft: raw,
-                            mult: parsed >= 1 ? parsed : (i.mult ?? 1),
-                          });
-                        }}
-                        onBlur={() => patchItem({ multDraft: undefined, mult: safeMult })}
-                      />
-                      <span className="bk-total" aria-label="Total quantity">= {total}</span>
+                      <span className="bk-price">
+                        {hasPrice ? `₹${fmtInr(i.p.price)}` : 'On request'}
+                      </span>
+                      {hasPrice && (
+                        <span className="bk-total" aria-label="Estimated total">
+                          = ₹{fmtInr(lineTotal)}
+                        </span>
+                      )}
                       <button
                         type="button"
                         className="bk-rm"
