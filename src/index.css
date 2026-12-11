@@ -858,6 +858,19 @@ dialog textarea {
     box-shadow: none
 }
 
+.bk-num-err,
+.bk-num-err:focus {
+    border-color: var(--c);
+    background: rgba(181, 18, 43, .06)
+}
+
+.bk-info .bk-min {
+    color: var(--c);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px
+}
+
 .bk-num::-webkit-outer-spin-button,
 .bk-num::-webkit-inner-spin-button {
     -webkit-appearance: none;

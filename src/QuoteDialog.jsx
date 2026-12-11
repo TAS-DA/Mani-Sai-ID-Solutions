@@ -34,6 +34,14 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
 
   const validate = () => {
     const c = f.contact.trim();
+    if (
+      basket.some((b) => {
+        const val = b.qtyDraft !== undefined ? parseInt(b.qtyDraft, 10) : b.qty;
+        return !val || val < 100;
+      })
+    ) {
+      return 'Minimum quantity for each item is 100.';
+    }
     if (!f.name.trim() || !c || !(basket.length || f.requirements.trim())) {
       return 'Enter your name, a phone/email, and at least one item or requirement.';
     }
@@ -109,6 +117,8 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
                     ? n.toLocaleString('en-IN')
                     : n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
                 const qtyVal = i.qtyDraft !== undefined ? i.qtyDraft : Math.max(100, i.qty || 100);
+                const parsedDraft = i.qtyDraft !== undefined ? parseInt(i.qtyDraft, 10) : null;
+                const belowMin = i.qtyDraft !== undefined && (!parsedDraft || parsedDraft < 100);
                 const safeQty = Math.max(100, parseInt(qtyVal, 10) || 100);
                 const hasPrice = typeof i.p.price === 'number';
                 const lineTotal = hasPrice ? safeQty * i.p.price : null;
@@ -122,18 +132,33 @@ export default function QuoteDialog({ open, onClose, basket, setBasket }) {
                   <div className="bk-item" key={i.id}>
                     <div className="bk-info">
                       <strong>{i.p.name}</strong>
-                      {i.p.cat && <span>{i.p.cat}</span>}
+                      {belowMin ? (
+                        <span className="bk-min">Minimum quantity is 100</span>
+                      ) : (
+                        i.p.cat && <span>{i.p.cat}</span>
+                      )}
                     </div>
                     <div className="bk-ctrl">
                       <input
                         type="number"
                         min="100"
-                        className="bk-num"
+                        className={'bk-num' + (belowMin ? ' bk-num-err' : '')}
                         value={qtyVal}
                         aria-label={'Quantity for ' + i.p.name + ' (minimum 100)'}
+                        onKeyDown={(e) => {
+                          if (['-', '+', 'e', 'E', '.'].includes(e.key)) e.preventDefault();
+                          if (e.key === 'ArrowDown' && (parseInt(qtyVal, 10) || 100) <= 100) {
+                            e.preventDefault();
+                          }
+                        }}
+                        onWheel={(e) => e.currentTarget.blur()}
                         onChange={(e) => {
                           const raw = e.target.value;
                           const parsed = parseInt(raw, 10);
+                          if (raw.length >= 3 && (!parsed || parsed < 100)) {
+                            patchQty({ qtyDraft: undefined, qty: 100 });
+                            return;
+                          }
                           patchQty({
                             qtyDraft: raw,
                             qty: parsed >= 100 ? parsed : Math.max(100, i.qty || 100),
